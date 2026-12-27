@@ -1,0 +1,20 @@
+# Derleme ve Java çıktıları
+bin/
+*.class
+*.log
+
+# Eclipse ve IDE kişisel ayarları
+.settings/
+.metadata/
+.classpath
+.project
+
+# Yerel çalışma ve test verileri (ilk çalıştırmada otomatik oluşur)
+uniteler.txt
+araclar.txt
+islemler.txt
+
+# Olası gizli/ortam dosyaları (güvenlik)
+.env
+*.key
+*.pem
