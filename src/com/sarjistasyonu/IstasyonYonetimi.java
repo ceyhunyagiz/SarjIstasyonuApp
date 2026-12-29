@@ -179,10 +179,11 @@ public class IstasyonYonetimi {
                 + " ünitesinde şarja bağlandı. Ünite durumu: DOLU.");
     }
 
-    public void sarjBitirVeFisKes(int aktifIndex) {
+    // Hem konsol hem GUI ile uyumlu (Main.java dönüş değerini kullanmasa da sorunsuz çalışır)
+    public SarjIslemi sarjBitirVeFisKes(int aktifIndex) {
         if (aktifIndex < 0 || aktifIndex >= aktifUniteler.size()) {
             System.out.println("Hata: Geçersiz aktif işlem seçimi.");
-            return;
+            return null;
         }
 
         ElektrikliArac arac = aktifAraclar.remove(aktifIndex);
@@ -219,6 +220,7 @@ public class IstasyonYonetimi {
 
         islem.fisYazdir();
         System.out.println("Ünite durumu: BOŞ | Kayıtlar .txt dosyalarına kaydedildi.");
+        return islem;
     }
 
     // ---------- RAPORLAMA ----------
@@ -404,6 +406,7 @@ public class IstasyonYonetimi {
         }
     }
 
+    // ---------- GETTER METOTLARI ----------
     public int getUniteSayisi() {
         return uniteler.size();
     }
@@ -422,5 +425,34 @@ public class IstasyonYonetimi {
 
     public ElektrikliArac getArac(int index) {
         return araclar.get(index);
+    }
+
+    // GUI tabloları için liste getter metotları
+    public ArrayList<SarjUnitesi> getUniteler() {
+        return uniteler;
+    }
+
+    public ArrayList<ElektrikliArac> getAraclar() {
+        return araclar;
+    }
+
+    public ArrayList<SarjIslemi> getIslemler() {
+        return islemler;
+    }
+
+    public ArrayList<ElektrikliArac> getAktifAraclar() {
+        return aktifAraclar;
+    }
+
+    public ArrayList<SarjUnitesi> getAktifUniteler() {
+        return aktifUniteler;
+    }
+
+    public ArrayList<Double> getAktifEnerjiler() {
+        return aktifEnerjiler;
+    }
+
+    public ArrayList<Boolean> getAktifYogunSaatler() {
+        return aktifYogunSaatler;
     }
 }
